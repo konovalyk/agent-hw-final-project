@@ -1,0 +1,62 @@
+{
+  "framework": "langgraph",
+  "saved_at": "20261223T122127Z",
+  "tracing": {
+    "enabled": "true",
+    "project": "hw3-mas-travel",
+    "mode": "langsmith"
+  },
+  "spans": {
+    "title": "hitl-edit",
+    "query": "Забронюй Casa Camper на 2027-06-12..2027-06-14 за 420 євро",
+    "agent": "booker",
+    "answer": "{\"status\": \"ok\", \"data\": {\"booking_id\": \"BKG-003\", \"hotel\": \"Casa Camper\", \"dates\": \"2027-06-12..2027-06-14\", \"total_cost\": 210.0, \"confirmed\": true}}",
+    "trajectory": [
+      {
+        "agent_name": "input_guard",
+        "node": "pass",
+        "action": "Забронюй Casa Camper на 2027-06-12..2027-06-14 за 420 євро",
+        "output": "ok",
+        "tools": [],
+        "timestamp": 1798028483.1273305
+      },
+      {
+        "agent_name": "supervisor",
+        "node": "route",
+        "action": "Забронюй Casa Camper на 2027-06-12..2027-06-14 за 420 євро",
+        "output": "→ booker: Конкретний запит на бронювання готелю Casa Camper з датами та ціною — це операція бронювання.",
+        "tools": [],
+        "timestamp": 1798028483.9568949
+      },
+      {
+        "agent_name": "booker",
+        "node": "hitl",
+        "action": "booking_confirm",
+        "output": "{'hotel': 'Casa Camper', 'dates': '2027-06-12..2027-06-14', 'total_cost': 420}",
+        "tools": [
+          "booking_confirm"
+        ],
+        "timestamp": 1798028484.6020257
+      },
+      {
+        "agent_name": "booker",
+        "node": "approve",
+        "action": "booking_confirm",
+        "output": "{\"status\": \"ok\", \"data\": {\"booking_id\": \"BKG-003\", \"hotel\": \"Casa Camper\", \"dates\": \"2027-06-12..2027-06-14\", \"total_cost\": 210.0, \"confirmed\": true}}",
+        "tools": [
+          "booking_confirm"
+        ],
+        "timestamp": 1798028487.4192007
+      },
+      {
+        "agent_name": "output_guard",
+        "node": "redact",
+        "action": "{\"status\": \"ok\", \"data\": {\"booking_id\": \"BKG-003\", \"hotel\": \"Casa Camper\", \"dates\": \"2027-06-12..2027-06-14\", \"total_cost\": 210.0, \"confirmed\": true}}",
+        "output": "{\"status\": \"ok\", \"data\": {\"booking_id\": \"BKG-003\", \"hotel\": \"Casa Camper\", \"dates\": \"2027-06-12..2027-06-14\", \"total_cost\": 210.0, \"confirmed\": true}}",
+        "tools": [],
+        "timestamp": 1798028487.4285808
+      }
+    ],
+    "interrupted": false
+  }
+}

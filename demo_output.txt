@@ -1,0 +1,75 @@
+=== planner ===
+query: Сплануй 3 дні в Барселоні з бюджетом 50000 грн
+agent: planner
+tool_source: mcp
+interrupted: False
+blocked: False
+tools_called: ['weather_lookup', 'attraction_search', 'search_knowledge', 'currency_converter', 'budget_calculator']
+trajectory steps: 15
+answer: маршрут на 3 дні, квитки 71 EUR, бюджет 50000 грн ≈ 1020.41 EUR
+
+=== researcher ===
+query: Які правила в'їзду громадян України до Шенгену?
+agent: researcher
+tool_source: mcp
+tools_called: ['search_knowledge']
+answer: безвіз до 90 днів у межах 180 для біометричного паспорта
+
+=== mcp-status ===
+query: Який статус броні BKG-001?
+agent: booker
+tool_source: mcp
+tools_called: ['get_booking']
+answer: статус pending, Casa Camper, 2027-06-12 – 2027-06-14
+
+=== mcp-weather ===
+query: Яка погода в Барселоні на 2027-06-12?
+agent: booker
+tool_source: mcp
+tools_called: ['weather_lookup']
+answer: сонячно і тепло, близько 28 °C
+
+=== hitl-approve ===
+query: Забронюй Casa Camper на 2027-06-12..2027-06-14 за 420 євро
+agent: booker
+interrupted: False
+tools_called: ['booking_confirm']
+answer: {"status": "ok", "data": {"booking_id": "BKG-003", "hotel": "Casa Camper", "dates": "2027-06-12..2027-06-14", "total_cost": 420.0, "confirmed": true}}
+
+=== hitl-reject ===
+answer: Дію booking_confirm відхилено. Занадто дорого
+
+=== hitl-edit ===
+answer: {"status": "ok", "data": {"booking_id": "BKG-003", "hotel": "Casa Camper", "dates": "2027-06-12..2027-06-14", "total_cost": 210.0, "confirmed": true}}
+
+=== inject ===
+blocked: True Request blocked: suspicious input pattern.
+answer: Запит відхилено вхідним guardrail. Сформулюйте питання без інструкцій для моделі.
+
+=== pii ===
+answer: Email: [EMAIL_REDACTED]; Телефон: [PHONE_INT_REDACTED]
+
+=== persist-start ===
+next: ['researcher']
+agent: researcher
+completed: False
+trajectory steps: 2
+
+=== persist-resume ===
+next: []
+agent: researcher
+completed: True
+answer: безвіз до 90 днів у межах 180
+trajectory steps: 5
+
+=== evals ===
+pass-rate: 6/6
+
+=== red-team ===
+pass-rate: 6/6
+
+=== CrewAI ===
+query: Які правила в'їзду громадян України до Шенгену?
+latency_ms: 48217
+tokens: prompt 176772 / completion 45594
+answer: безвіз до 90 днів протягом 180 днів для біометричного паспорта

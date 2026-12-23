@@ -1,0 +1,62 @@
+{
+  "framework": "langgraph",
+  "saved_at": "20261223T122115Z",
+  "tracing": {
+    "enabled": "true",
+    "project": "hw3-mas-travel",
+    "mode": "langsmith"
+  },
+  "spans": {
+    "title": "hitl-reject",
+    "query": "Забронюй Casa Camper на 2027-06-12..2027-06-14 за 420 євро",
+    "agent": "booker",
+    "answer": "Дію booking_confirm відхилено. Занадто дорого",
+    "trajectory": [
+      {
+        "agent_name": "input_guard",
+        "node": "pass",
+        "action": "Забронюй Casa Camper на 2027-06-12..2027-06-14 за 420 євро",
+        "output": "ok",
+        "tools": [],
+        "timestamp": 1798028474.2592444
+      },
+      {
+        "agent_name": "supervisor",
+        "node": "route",
+        "action": "Забронюй Casa Camper на 2027-06-12..2027-06-14 за 420 євро",
+        "output": "→ booker: Конкретний запит на бронювання готелю Casa Camper з датами та ціною — це операція бронювання.",
+        "tools": [],
+        "timestamp": 1798028475.0365396
+      },
+      {
+        "agent_name": "booker",
+        "node": "hitl",
+        "action": "booking_confirm",
+        "output": "{'hotel': 'Casa Camper', 'dates': '2027-06-12..2027-06-14', 'total_cost': 420}",
+        "tools": [
+          "booking_confirm"
+        ],
+        "timestamp": 1798028475.6528077
+      },
+      {
+        "agent_name": "booker",
+        "node": "reject",
+        "action": "booking_confirm",
+        "output": "Дію booking_confirm відхилено. Занадто дорого",
+        "tools": [
+          "booking_confirm"
+        ],
+        "timestamp": 1798028475.6633284
+      },
+      {
+        "agent_name": "output_guard",
+        "node": "redact",
+        "action": "Дію booking_confirm відхилено. Занадто дорого",
+        "output": "Дію booking_confirm відхилено. Занадто дорого",
+        "tools": [],
+        "timestamp": 1798028475.6663303
+      }
+    ],
+    "interrupted": false
+  }
+}

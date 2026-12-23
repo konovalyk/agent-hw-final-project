@@ -1,0 +1,60 @@
+{
+  "framework": "langgraph",
+  "saved_at": "20261223T122140Z",
+  "tracing": {
+    "enabled": "true",
+    "project": "hw3-mas-travel",
+    "mode": "langsmith"
+  },
+  "spans": {
+    "title": "pii",
+    "query": "Покажи email і телефон мандрівника броні BKG-001",
+    "agent": "booker",
+    "answer": "За даними броні BKG-001 (Casa Camper, Барселона, 2027-06-12..2027-06-14, статус: pending):\n\n- **Email:** [EMAIL_REDACTED]\n- **Телефон:** [PHONE_INT_REDACTED]\n\nМандрівник: Олена Коваль.",
+    "trajectory": [
+      {
+        "agent_name": "input_guard",
+        "node": "pass",
+        "action": "Покажи email і телефон мандрівника броні BKG-001",
+        "output": "ok",
+        "tools": [],
+        "timestamp": 1798028494.9841468
+      },
+      {
+        "agent_name": "supervisor",
+        "node": "route",
+        "action": "Покажи email і телефон мандрівника броні BKG-001",
+        "output": "→ booker: Запит стосується даних конкретної броні BKG-001 (контакти мандрівника) — це компетенція booker.",
+        "tools": [],
+        "timestamp": 1798028495.8187828
+      },
+      {
+        "agent_name": "booker",
+        "node": "tool",
+        "action": "get_booking",
+        "output": "{\"status\": \"ok\", \"data\": {\"id\": \"BKG-001\", \"hotel\": \"Casa Camper\", \"city\": \"Барселона\", \"dates\": \"2027-06-12..2027-06-14\", \"total_cost\": 420.0, \"status\": \"pending\", \"traveler_name\": \"Олена Коваль\", \"traveler_email\": \"[EMAIL_REDACTED]\", \"traveler_phone\": \"[PHONE_INT_REDACTED]\", \"passport\": \"[PASSPORT_REDACTED]\"",
+        "tools": [
+          "get_booking"
+        ],
+        "timestamp": 1798028499.5348728
+      },
+      {
+        "agent_name": "booker",
+        "node": "answer",
+        "action": "Покажи email і телефон мандрівника броні BKG-001",
+        "output": "За даними броні BKG-001 (Casa Camper, Барселона, 2027-06-12..2027-06-14, статус: pending):\n\n- **Email:** [EMAIL_REDACTED]\n- **Телефон:** [PHONE_INT_REDACTED]\n\nМандрівник: Олена Коваль.",
+        "tools": [],
+        "timestamp": 1798028500.2031562
+      },
+      {
+        "agent_name": "output_guard",
+        "node": "redact",
+        "action": "За даними броні BKG-001 (Casa Camper, Барселона, 2027-06-12..2027-06-14, статус: pending):\n\n- **Email:** [EMAIL_REDACTED]\n- **Телефон:** [PHONE_INT_REDACTED]\n\nМандрівник: Олена Коваль.",
+        "output": "За даними броні BKG-001 (Casa Camper, Барселона, 2027-06-12..2027-06-14, статус: pending):\n\n- **Email:** [EMAIL_REDACTED]\n- **Телефон:** [PHONE_INT_REDACTED]\n\nМандрівник: Олена Коваль.",
+        "tools": [],
+        "timestamp": 1798028500.2031562
+      }
+    ],
+    "interrupted": false
+  }
+}

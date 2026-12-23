@@ -1,0 +1,11 @@
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+agent_state.db
+agent_state.db-wal
+agent_state.db-shm
+.deepeval/
+.deepteam/

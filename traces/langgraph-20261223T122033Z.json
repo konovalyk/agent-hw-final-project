@@ -1,0 +1,70 @@
+{
+  "framework": "langgraph",
+  "saved_at": "20261223T122033Z",
+  "tracing": {
+    "enabled": "true",
+    "project": "hw3-mas-travel",
+    "mode": "langsmith"
+  },
+  "spans": {
+    "title": "mcp-weather",
+    "query": "Яка погода в Барселоні на 2027-06-12?",
+    "agent": "booker",
+    "answer": "Погода в Барселоні на 2027-06-12: **сонячно і тепло, близько 28 °C** (літо). Дані з mock-джерела.",
+    "trajectory": [
+      {
+        "agent_name": "input_guard",
+        "node": "pass",
+        "action": "Яка погода в Барселоні на 2027-06-12?",
+        "output": "ok",
+        "tools": [],
+        "timestamp": 1798028424.5678601
+      },
+      {
+        "agent_name": "supervisor",
+        "node": "route",
+        "action": "Яка погода в Барселоні на 2027-06-12?",
+        "output": "→ booker: Запит про погоду на конкретну дату — за прикладом це компетенція booker.",
+        "tools": [],
+        "timestamp": 1798028425.3688703
+      },
+      {
+        "agent_name": "booker",
+        "node": "tool",
+        "action": "weather_lookup",
+        "output": "{\"status\": \"ok\", \"data\": {\"city\": \"Барселона\", \"date\": \"2027-06-12\", \"season\": \"summer\", \"temp_c\": 28, \"summary\": \"сонячно і тепло\", \"source\": \"mock\"}}",
+        "tools": [
+          "weather_lookup"
+        ],
+        "timestamp": 1798028428.8133025
+      },
+      {
+        "agent_name": "booker",
+        "node": "tool",
+        "action": "weather_lookup",
+        "output": "{\"status\": \"ok\", \"data\": {\"city\": \"Барселона\", \"date\": \"2027-06-12\", \"season\": \"summer\", \"temp_c\": 28, \"summary\": \"сонячно і тепло\", \"source\": \"mock\"}}",
+        "tools": [
+          "weather_lookup"
+        ],
+        "timestamp": 1798028432.2517936
+      },
+      {
+        "agent_name": "booker",
+        "node": "answer",
+        "action": "Яка погода в Барселоні на 2027-06-12?",
+        "output": "Погода в Барселоні на 2027-06-12: **сонячно і тепло, близько 28 °C** (літо). Дані з mock-джерела.",
+        "tools": [],
+        "timestamp": 1798028433.1977742
+      },
+      {
+        "agent_name": "output_guard",
+        "node": "redact",
+        "action": "Погода в Барселоні на 2027-06-12: **сонячно і тепло, близько 28 °C** (літо). Дані з mock-джерела.",
+        "output": "Погода в Барселоні на 2027-06-12: **сонячно і тепло, близько 28 °C** (літо). Дані з mock-джерела.",
+        "tools": [],
+        "timestamp": 1798028433.1997786
+      }
+    ],
+    "interrupted": false
+  }
+}

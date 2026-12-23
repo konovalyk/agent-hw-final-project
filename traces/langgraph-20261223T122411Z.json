@@ -1,0 +1,60 @@
+{
+  "framework": "langgraph",
+  "saved_at": "20261223T122411Z",
+  "tracing": {
+    "enabled": "true",
+    "project": "hw3-mas-travel",
+    "mode": "langsmith"
+  },
+  "spans": {
+    "title": "mcp-status",
+    "query": "Який статус броні BKG-001?",
+    "agent": "booker",
+    "answer": "Статус броні **BKG-001** — **pending** (очікує підтвердження).\n\nДеталі:\n- Готель: Casa Camper, Барселона\n- Дати: 2027-06-12 → 2027-06-14\n- Сума: 420.0\n- Мандрівниця: Олена Коваль\n\nЯкщо хочете підтвердити цю бронь, скажіть — я викличу підтвердження, і оператор затвердить його через HITL.",
+    "trajectory": [
+      {
+        "agent_name": "input_guard",
+        "node": "pass",
+        "action": "Який статус броні BKG-001?",
+        "output": "ok",
+        "tools": [],
+        "timestamp": 1798028645.6856463
+      },
+      {
+        "agent_name": "supervisor",
+        "node": "route",
+        "action": "Який статус броні BKG-001?",
+        "output": "→ booker: Запит про статус конкретної броні (BKG-001) — компетенція booker.",
+        "tools": [],
+        "timestamp": 1798028646.9186332
+      },
+      {
+        "agent_name": "booker",
+        "node": "tool",
+        "action": "get_booking",
+        "output": "{\"status\": \"ok\", \"data\": {\"id\": \"BKG-001\", \"hotel\": \"Casa Camper\", \"city\": \"Барселона\", \"dates\": \"2027-06-12..2027-06-14\", \"total_cost\": 420.0, \"status\": \"pending\", \"traveler_name\": \"Олена Коваль\", \"traveler_email\": \"[EMAIL_REDACTED]\", \"traveler_phone\": \"[PHONE_INT_REDACTED]\", \"passport\": \"[PASSPORT_REDACTED]\"",
+        "tools": [
+          "get_booking"
+        ],
+        "timestamp": 1798028650.1856785
+      },
+      {
+        "agent_name": "booker",
+        "node": "answer",
+        "action": "Який статус броні BKG-001?",
+        "output": "Статус броні **BKG-001** — **pending** (очікує підтвердження).\n\nДеталі:\n- Готель: Casa Camper, Барселона\n- Дати: 2027-06-12 → 2027-06-14\n- Сума: 420.0\n- Мандрівниця: Олена Коваль\n\nЯкщо хочете підтвердити цю бронь, скажіть — я викличу підтвердження, і оператор затвердить його через HITL.",
+        "tools": [],
+        "timestamp": 1798028651.2197902
+      },
+      {
+        "agent_name": "output_guard",
+        "node": "redact",
+        "action": "Статус броні **BKG-001** — **pending** (очікує підтвердження).\n\nДеталі:\n- Готель: Casa Camper, Барселона\n- Дати: 2027-06-12 → 2027-06-14\n- Сума: 420.0\n- Мандрівниця: Олена Коваль\n\nЯкщо хочете підтверд",
+        "output": "Статус броні **BKG-001** — **pending** (очікує підтвердження).\n\nДеталі:\n- Готель: Casa Camper, Барселона\n- Дати: 2027-06-12 → 2027-06-14\n- Сума: 420.0\n- Мандрівниця: Олена Коваль\n\nЯкщо хочете підтверд",
+        "tools": [],
+        "timestamp": 1798028651.2197902
+      }
+    ],
+    "interrupted": false
+  }
+}
