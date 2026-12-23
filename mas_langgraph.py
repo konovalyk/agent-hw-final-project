@@ -14,7 +14,7 @@ from langgraph.types import Command, interrupt
 from pydantic import BaseModel, Field
 from typing_extensions import TypedDict
 
-from config import build_llm, invoke_structured
+from config import TokenMeter, build_llm, invoke_structured
 from guardrails import (
     RateLimiter,
     apply_input_guardrail,
@@ -725,6 +725,9 @@ def run_mas(
 ) -> dict:
     """Прогін MAS. Якщо граф став на HITL і передано approval, одразу resume."""
     reset_store()
+    meter = TokenMeter()
+    if llm is None:
+        llm = build_llm(callbacks=[meter])
     app = build_app(
         llm,
         tools=tools,
@@ -760,6 +763,7 @@ def run_mas(
         "interrupts": [getattr(item, "value", item) for item in (interrupts or [])],
         "next": list(snapshot.next or ()),
         "latency_ms": int((time.monotonic() - started) * 1000),
+        "tokens": meter.snapshot(),
         "agents_used": sorted(
             {str(item.get("agent_name")) for item in trajectory if item.get("agent_name")}
         ),

@@ -68,6 +68,13 @@ pass-rate: 6/6
 === red-team ===
 pass-rate: 6/6
 
+=== LangGraph comparison ===
+query: Які правила в'їзду громадян України до Шенгену?
+agent: researcher
+latency_ms: 2156
+tokens: prompt 1070 / completion 209
+answer: безвіз до 90 днів у межах 180 для біометричного паспорта
+
 === CrewAI ===
 query: Які правила в'їзду громадян України до Шенгену?
 latency_ms: 48217

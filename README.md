@@ -132,9 +132,9 @@ Observability: tracing увімкнено для проєкту `hw3-mas-travel`
 
 | Критерій | LangGraph | CrewAI |
 |---|---|---|
-| LOC файлу реалізації | `mas_langgraph.py` = 811 | `mas_crewai.py` = 232 |
-| Час відповіді | 1827 мс (EVAL-03) | 48217 мс |
-| Токени | supervisor + один researcher RAG, без окремого лічильника в LangGraph | usage_metrics: 176772 prompt / 45594 completion |
+| LOC файлу реалізації | `mas_langgraph.py` = 815 | `mas_crewai.py` = 232 |
+| Час відповіді | 2156 мс | 48217 мс |
+| Токени | 1070 prompt / 209 completion (2 виклики LLM) | usage_metrics: 176772 prompt / 45594 completion |
 | Контроль handoff | conditional edges і явний state | hierarchical manager + delegation |
 | HITL | `interrupt()` + SqliteSaver | callback/approval на tool |
 | Debugging | trajectory, checkpoint, `agent_name` | логи Crew і фінальний текст |
@@ -143,9 +143,9 @@ Observability: tracing увімкнено для проєкту `hw3-mas-travel`
 
 Обидва фреймворки зібрали той самий travel-кейс і відповіли на запит про правила в’їзду громадян України до Шенгену: безвіз до 90 днів у межах 180 для біометричного паспорта. Різниця проявилась не в факті відповіді, а в тому, як система до неї дійшла і скільки це коштувало.
 
-LangGraph вимагає більше коду: 811 рядків у `mas_langgraph.py` проти 232 у `mas_crewai.py`. Ця різниця — ціна явного графа. Supervisor, `input_guard`, `output_guard`, `approval_gate` і спеціалісти видно як вузли. Маршрут фіксується в `trajectory.json` з полем `agent_name`, а незавершений прогін можна підняти з `agent_state.db` за `thread_id`. Для ризикового `booking_confirm` це важливо: HITL зупиняє граф через `interrupt()`, чекає approve / reject / edit і продовжує той самий checkpoint. На EVAL-03 researcher відповів за 1827 мс, бо після маршрутизації виконався один RAG-крок.
+LangGraph вимагає більше коду: 815 рядків у `mas_langgraph.py` проти 232 у `mas_crewai.py`. Ця різниця — ціна явного графа. Supervisor, `input_guard`, `output_guard`, `approval_gate` і спеціалісти видно як вузли. Маршрут фіксується в `trajectory.json` з полем `agent_name`, а незавершений прогін можна підняти з `agent_state.db` за `thread_id`. Для ризикового `booking_confirm` це важливо: HITL зупиняє граф через `interrupt()`, чекає approve / reject / edit і продовжує той самий checkpoint. На порівняльному запиті researcher відповів за 2156 мс і витратив 1070 prompt / 209 completion токенів: один виклик supervisor і один виклик RAG.
 
-CrewAI коротший у декларації ролей. `allow_delegation=False` стоїть у виконавців, supervisor лишається єдиним, хто може делегувати. На тому ж запиті CrewAI витратив 48217 мс і показав 176772 prompt / 45594 completion токенів. Ці `usage_metrics` виглядають завищеними відносно короткої відповіді: hierarchical manager кілька разів перечитує контекст, логи й проміжні міркування. Для порівняння з LangGraph це все одно корисна цифра з реального прогону, але її не варто читати як точну вартість одного RAG-запиту.
+CrewAI коротший у декларації ролей. `allow_delegation=False` стоїть у виконавців, supervisor лишається єдиним, хто може делегувати. На тому ж запиті CrewAI витратив 48217 мс і показав 176772 prompt / 45594 completion токенів. Порівняно з LangGraph це приблизно в 165 разів більше prompt-токенів і в 22 рази довший час. Ці `usage_metrics` виглядають завищеними відносно короткої відповіді: hierarchical manager кілька разів перечитує контекст, логи й проміжні міркування. Для порівняння це все одно цифри з реального прогону, але їх не варто читати як точну вартість одного RAG-запиту.
 
 Контроль і debugging у LangGraph вищі, бо allowlist, HITL і persistence прив’язані до графа, а не до внутрішньої координації Crew. CrewAI зручніший, коли треба швидко описати ролі й отримати текстову відповідь без ручного StateGraph. Для production з бронюванням, яке не можна виконати без людини, я лишаю LangGraph. CrewAI має сенс як прототип ролей або як другий контур для порівняння, якщо прийнятні довший час і менш прозорий handoff.
 

@@ -5,6 +5,8 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from langchain_core.callbacks import BaseCallbackHandler
+from langchain_core.outputs import LLMResult
 from langchain_openai import ChatOpenAI
 
 DEFAULT_BASE_URL = "https://api.deepseek.com"
@@ -61,7 +63,42 @@ def get_settings() -> dict[str, str]:
     }
 
 
-def build_llm(temperature: float = 0) -> ChatOpenAI:
+class TokenMeter(BaseCallbackHandler):
+    """Збирає prompt/completion токени з усіх викликів моделі."""
+
+    def __init__(self) -> None:
+        self.prompt_tokens = 0
+        self.completion_tokens = 0
+        self.calls = 0
+
+    def on_llm_end(self, response: LLMResult, **kwargs) -> None:  # noqa: ARG002
+        usage = (response.llm_output or {}).get("token_usage") or {}
+        prompt = int(usage.get("prompt_tokens") or usage.get("input_tokens") or 0)
+        completion = int(usage.get("completion_tokens") or usage.get("output_tokens") or 0)
+        if not (prompt or completion):
+            for generations in response.generations:
+                for generation in generations:
+                    message = getattr(generation, "message", None)
+                    meta = getattr(message, "usage_metadata", None) or {}
+                    prompt += int(meta.get("input_tokens") or meta.get("prompt_tokens") or 0)
+                    completion += int(
+                        meta.get("output_tokens") or meta.get("completion_tokens") or 0
+                    )
+        if prompt or completion:
+            self.calls += 1
+            self.prompt_tokens += prompt
+            self.completion_tokens += completion
+
+    def snapshot(self) -> dict[str, int]:
+        return {
+            "prompt_tokens": self.prompt_tokens,
+            "completion_tokens": self.completion_tokens,
+            "total_tokens": self.prompt_tokens + self.completion_tokens,
+            "llm_calls": self.calls,
+        }
+
+
+def build_llm(temperature: float = 0, callbacks: list | None = None) -> ChatOpenAI:
     """OpenAI-сумісний клієнт DeepSeek.
 
     Thinking у deepseek-flash увімкнений за замовчуванням і відхиляє
@@ -74,6 +111,7 @@ def build_llm(temperature: float = 0) -> ChatOpenAI:
         base_url=settings["base_url"],
         temperature=temperature,
         extra_body={"thinking": {"type": "disabled"}},
+        callbacks=callbacks or [],
     )
 
 
