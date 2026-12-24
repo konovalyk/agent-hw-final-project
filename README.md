@@ -124,7 +124,17 @@ Evals: **6/6**, [`eval_results.json`](eval_results.json).
 Red-team: **6/6**, [`red_team_results.json`](red_team_results.json).  
 Повний конспект демо: [`demo_output.txt`](demo_output.txt).
 
-Observability: tracing увімкнено для проєкту `hw3-mas-travel`. Dashboard: [https://smith.langchain.com/](https://smith.langchain.com/) — після входу відкрити проєкт `hw3-mas-travel`. Локальні фрагменти прогонів лежать у [`traces/langgraph-latest.json`](traces/langgraph-latest.json). Tracing-ключ не має права `projects:read`, тому список runs через API повертає 403; самі traces при цьому відправляються під час `demo.py` / `evals.py`.
+Observability: tracing увімкнено для проєкту `hw3-mas-travel`. Публічні traces відкриваються без логіну:
+
+- Booker / MCP, погода в Барселоні: [LangSmith trace](https://smith.langchain.com/public/6ee7acf9-8344-4cc1-a893-388cbd69ae41/r/01a2a2d8-757b-71f4-9a52-2938de08ec81?start_time=2026-12-23T12%3A20%3A24.56786Z)
+- Planner, 3 дні в Барселоні: [LangSmith trace](https://smith.langchain.com/public/99d9589a-3127-4a05-9361-34d411fb168d/r/01a2a2d7-e775-7721-ad62-20250acb3a98?start_time=2026-12-23T12%3A19%3A48.205959Z)
+- HITL, `booking_confirm` для Casa Camper: [LangSmith thread](https://smith.langchain.com/public/5077fca9-4984-4e4b-8afe-dcb5ef3941cf/t)
+
+Скрін dashboard: [`screenshots/trace_1.png`](screenshots/trace_1.png).
+
+![LangSmith trace: supervisor і booker](screenshots/trace_1.png)
+
+Локальні фрагменти прогонів лежать у [`traces/langgraph-latest.json`](traces/langgraph-latest.json).
 
 ## 8. Порівняння LangGraph і CrewAI
 
